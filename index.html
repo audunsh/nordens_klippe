@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nordens Klippe — Digital 3D-rekonstruksjon</title>
+    <meta name="description" content="Digital 3D-rekonstruksjon og analyse av et historisk fotografi fra Arbeiderforeningen Nordens Klippe, stiftet 8. september 1906 i Kirkenes.">
+    <link rel="stylesheet" href="css/style.css">
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.178.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.178.0/examples/jsm/",
+            "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@0.1.10/dist/spark.module.js"
+        }
+    }
+    </script>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!-- HERO -->
+<!-- ============================================================ -->
+<header class="hero">
+    <div class="container">
+        <span class="date-badge">Stiftet 8. september 1906</span>
+        <h1>Nordens Klippe</h1>
+        <p class="subtitle">
+            Digital 3D-rekonstruksjon og analyse av et historisk fotografi fra
+            Arbeiderforeningen Nordens Klippe i Kirkenes — med metrisk dybdeestimering,
+            fargerestauring og VR-utforskning.
+        </p>
+    </div>
+</header>
+
+<!-- ============================================================ -->
+<!-- IMAGE COMPARISON -->
+<!-- ============================================================ -->
+<section id="bilder">
+    <div class="container">
+        <h2>Originalfoto og fargerestauring</h2>
+        <p>
+            Til venstre: det opprinnelige gråtonefotografiet av fanen til Arbeiderforeningen
+            Nordens Klippe, trolig tatt kort tid etter stiftelsen i 1906. Bildet viser fanen
+            med en mann og et barn foran.
+            Til høyre: en fargerestaurert versjon basert på sannsynlighetsanalyse av historisk
+            kontekst, materialvitenskap og arbeiderbevegelsens fargetradisjoner.
+        </p>
+        <div class="image-compare">
+            <figure>
+                <img src="assets/AAB-000125.jpg" alt="Originalt gråtonefotografi av Nordens Klippes fane fra 1906" loading="lazy">
+                <figcaption>Originalt gråtonefotografi (ca. 1906–1907)</figcaption>
+            </figure>
+            <figure>
+                <img src="assets/banner.png" alt="Fargerestaurert versjon av Nordens Klippes fane" loading="lazy">
+                <figcaption>Fargerestaurert versjon (AI-assistert rekonstruksjon)</figcaption>
+            </figure>
+        </div>
+
+        <h3>Om fargerestaureringen</h3>
+        <p>
+            Et gråtonefoto inneholder kun lysstyrke (luminans), ikke fargeinformasjon.
+            Eksakt fargegjengivelse er derfor ikke mulig fra bildet alene. Vår rekonstruksjon
+            er basert på en sannsynlighetsanalyse som kombinerer:
+        </p>
+        <table class="info-table">
+            <thead>
+                <tr>
+                    <th>Element</th>
+                    <th>Sannsynlig farge</th>
+                    <th>Konfidens</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="label-col">Bannerets bakgrunn</td>
+                    <td>Dyp rød / burgunder</td>
+                    <td class="confidence-moderate">Moderat–Høy (~60 %)</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Bokstaver og kanter</td>
+                    <td>Gull / gul-gull</td>
+                    <td class="confidence-moderate">Moderat (~50 %)</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Frynser og dusker</td>
+                    <td>Gull / gul</td>
+                    <td class="confidence-moderate">Moderat (~65 %)</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Sentral medaljong</td>
+                    <td>Dempede jordtoner, kremfarget bakgrunn</td>
+                    <td class="confidence-low">Lav–Moderat</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Mannens klær</td>
+                    <td>Mørk kull/brun ulldrakt, kremfarget skjorte</td>
+                    <td class="confidence-high">Høy</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Barnets kjole</td>
+                    <td>Hvit bomull</td>
+                    <td class="confidence-high">Høy (~70–80 %)</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Vegetasjon</td>
+                    <td>Middels til mørk grønn</td>
+                    <td class="confidence-high">Svært høy</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Trestrukturer</td>
+                    <td>Gråbrun / tjærebrun</td>
+                    <td class="confidence-high">Høy</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>
+            Rødt var den dominerende fargen i skandinavisk arbeiderbevegelse. I kombinasjon med
+            gull-bokstaver er dette den mest historisk sannsynlige fargekombinasjonen for en
+            foreningsfane fra denne perioden.
+        </p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 3D RECONSTRUCTION -->
+<!-- ============================================================ -->
+<section id="rekonstruksjon">
+    <div class="container">
+        <h2>3D-rekonstruksjon</h2>
+        <p>
+            Ved hjelp av <a href="https://arxiv.org/abs/2512.10685" target="_blank">SHARP</a>
+            (Sharp Monocular View Synthesis) fra Apple Research genererer vi en
+            3D Gaussian Splat-representasjon i metrisk skala. Her vises den fargerestaurerte
+            versjonen rekonstruert med 50 mm brennvidde (35 mm-ekvivalent), som gir
+            en historisk plausibel perspektivgjengivelse for kameraer fra tidlig 1900-tall.
+        </p>
+        <p>
+            Den gule rammen viser de målte dimensjonene til banneret, basert på fire
+            hjørnepunkter plassert manuelt i VR i det metriske 3D-rommet. Bruk
+            musekontrollene for å rotere scenen, eller klikk «Gå inn i VR» for å
+            utforske i virtual reality.
+        </p>
+
+        <div class="viewer-container" id="viewer-container">
+            <div class="viewer-loading" id="viewer-loading">
+                <div class="spinner"></div>
+                <span>Laster 3D-modell...</span>
+            </div>
+            <div class="viewer-controls" id="viewer-controls" style="display: none;">
+                <button class="viewer-btn" id="btn-reset-camera" title="Tilbakestill kamera">Tilbakestill</button>
+                <button class="viewer-btn" id="btn-toggle-bbox" title="Vis/skjul dimensjoner">Dimensjoner</button>
+                <button class="viewer-btn vr-btn" id="btn-enter-vr" title="Gå inn i VR" style="display: none;">Gå inn i VR</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- BANNER ANALYSIS -->
+<!-- ============================================================ -->
+<section id="banneret">
+    <div class="container">
+        <h2>Banneret</h2>
+        <p>
+            Fanen bærer teksten:
+        </p>
+        <blockquote>
+            ARBEIDERFORENINGEN «NORDENS KLIPPE» STIFTET 8-9-1906
+        </blockquote>
+
+        <h3>Estimerte fysiske dimensjoner</h3>
+        <p>
+            Målt i VR ved å plassere fire hjørnepunkter på bannerets kanter i den metriske
+            3D-rekonstruksjonen (Gaussian Splat generert med 50 mm brennvidde).
+        </p>
+        <table class="info-table" id="dimensions-table">
+            <thead>
+                <tr><th>Egenskap</th><th>VR-måling</th><th>Metode</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="label-col">Bredde (horisontal)</td>
+                    <td id="dim-width">~94 cm</td>
+                    <td>Gjennomsnitt av to horisontale kanter (97,6 og 91,0 cm)</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Høyde (vertikal)</td>
+                    <td id="dim-height">~182 cm</td>
+                    <td>Gjennomsnitt av to vertikale kanter (181,9 og 182,9 cm)</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Frynser/dusker</td>
+                    <td>~10–20 cm ekstra</td>
+                    <td>Visuell estimering</td>
+                </tr>
+            </tbody>
+        </table>
+
+
+        <h3>Sannsynlig materiale og konstruksjon</h3>
+        <table class="info-table">
+            <thead>
+                <tr><th>Komponent</th><th>Materiale</th><th>Begrunnelse</th></tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="label-col">Bunnstoff</td>
+                    <td>Ullbredde / ullfilt</td>
+                    <td>Matt utseende, tung draping, typisk for norske foreningsfaner 1900–1915</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Bokstaver og kanter</td>
+                    <td>Applikasjon eller broderi, mulig gullbullion</td>
+                    <td>Lys tone i gråtonebildet, typisk for seremonielle faner</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Frynser</td>
+                    <td>Metallisk bullionfrynse eller bomull/silke</td>
+                    <td>Lysere enn bunnstoff, vanlig dekorasjon</td>
+                </tr>
+                <tr>
+                    <td class="label-col">Sentral medaljong</td>
+                    <td>Trykk eller maleri på stoff</td>
+                    <td>Trolig fabrikkscene, arbeiderallegori eller norsk landskap</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- HISTORICAL CONTEXT -->
+<!-- ============================================================ -->
+<section id="historie">
+    <div class="container">
+        <h3>Lenker</h3>
+        <div class="link-cards">
+            <a class="link-card" href="https://www.redcliff.no/" target="_blank">
+                <h4>Redcliff.no</h4>
+                <p>Hovedside om Nordens Klippe, Gråbergaksjonen, minnesmerker og historisk materiale. Drevet av Stein Larsen.</p>
+            </a>
+            <a class="link-card" href="https://www.redcliff.no/minnesmerker/1-minnesmerke-radhusplassen/" target="_blank">
+                <h4>Minnesmerket på Rådhusplassen</h4>
+                <p>Bilder og informasjon om minnesmerket avduket 8. september 2023.</p>
+            </a>
+            <a class="link-card" href="https://arxiv.org/abs/2512.10685" target="_blank">
+                <h4>SHARP (Apple Research)</h4>
+                <p>Forskningsartikkel: «Sharp Monocular View Synthesis in Less Than a Second» — teknologien bak 3D-rekonstruksjonen.</p>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- ABOUT THE ANALYSIS -->
+<!-- ============================================================ -->
+<section id="analyse">
+    <div class="container">
+        <h2>Om analysen</h2>
+
+        <h3>Metrisk 3D-rekonstruksjon med SHARP</h3>
+        <p>
+            SHARP er en nevralnettverk-basert metode utviklet av Apple Research som kort tid konverterer et enkelt fotografi til en 3D Gaussian Splat-representasjon
+            i metrisk skala. Modellen bruker et Vision Transformer-basert dybdeestimeringsnettverk
+            (MonoDPT) for å predikere avstand fra kameraet til hvert punkt i bildet, og
+            genererer deretter en 3D-representasjon som kan renderes fra ulike synsvinkler.
+        </p>
+        <p>
+            Fordi representasjonen er metrisk — med absolutt skala — kan reelle avstander
+            måles direkte i den rekonstruerte 3D-scenen. Dette gjør det mulig å estimere
+            de fysiske dimensjonene til gjenstander i fotografiet.
+        </p>
+
+        <h3>VR-basert måling</h3>
+        <p>
+            Vi bruker en egenutviklet WebXR-basert målingsapplikasjon for å plassere
+            kontrollpunkter i den metriske 3D-scenen. Ved å sette markører på hjørnene
+            av banneret i VR kan vi beregne bredde og høyde direkte fra de tredimensjonale
+            koordinatene. VR gir en intuitiv og presis måte å verifisere skala på — mannens
+            høyde (antatt ~170 cm) brukes som referansepunkt for kvalitetskontroll.
+        </p>
+
+        <h3>Sannsynlighetsbasert fargerekonstruksjon</h3>
+        <p>
+            Fargerestaureringen er basert på en kombinasjon av:
+        </p>
+        <ul style="color: var(--text-secondary); margin-left: 1.5rem; margin-bottom: 1rem;">
+            <li>Historisk kontekst: skandinavisk arbeiderbevegelse, materialkultur ca. 1906</li>
+            <li>Materialvitenskap: fargestoffer, tekstiler og trykketeknikker fra perioden</li>
+            <li>Fysiske begrensninger: hudtoner, vegetasjon, trematerialer</li>
+            <li>Relativ lysstyrke i gråtonebildet</li>
+            <li>AI-assistert inferens som startpunkt for videre analyse</li>
+        </ul>
+        <p>
+            Resultatet er en <em>sannsynlig</em> fargerekonstruksjon — ikke en eksakt gjengivelse.
+            Sann sikkerhet ville kreve arkivdokumentasjon av denne spesifikke fanens farger
+            eller at den opprinnelige fysiske fanen er bevart.
+        </p>
+    </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- FOOTER -->
+<!-- ============================================================ -->
+<footer>
+    <div class="container">
+        <p>
+            Nordens Klippe — Digital rekonstruksjon og analyse.
+            3D-modell generert med <a href="https://apple.github.io/ml-sharp/" target="_blank">SHARP</a>.
+            Historisk materiale: <a href="https://www.redcliff.no/" target="_blank">Redcliff.no</a>.
+        </p>
+    </div>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
